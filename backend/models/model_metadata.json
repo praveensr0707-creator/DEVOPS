@@ -1,0 +1,52 @@
+{
+  "model_name": "RandomForestRegressor_EV_Demand",
+  "algorithm": "Random Forest Regression (Scikit-Learn)",
+  "target_variable": "concurrent_sessions",
+  "total_samples": 64800,
+  "train_samples": 51840,
+  "test_samples": 12960,
+  "feature_columns": [
+    "station_capacity",
+    "hour",
+    "day_of_week",
+    "month",
+    "is_weekend",
+    "is_holiday",
+    "poi_score",
+    "ambient_temp_c"
+  ],
+  "metrics": {
+    "mae": 0.48,
+    "rmse": 0.6203,
+    "r2_score": 0.921
+  },
+  "feature_importances": {
+    "station_capacity": 0.19354594805873843,
+    "hour": 0.6964675823509862,
+    "day_of_week": 0.022574928314473625,
+    "month": 0.004952909631037789,
+    "is_weekend": 0.019040806263346036,
+    "is_holiday": 0.0006591538817799927,
+    "poi_score": 0.049634229495148556,
+    "ambient_temp_c": 0.013124442004489464
+  },
+  "demand_thresholds": {
+    "low": {
+      "max_utilization": 0.35,
+      "label": "Low Demand",
+      "description": "Under 35% capacity in use. Immediate charging available without waiting."
+    },
+    "medium": {
+      "min_utilization": 0.35,
+      "max_utilization": 0.75,
+      "label": "Medium Demand",
+      "description": "35% to 75% capacity in use. Normal operational turnover."
+    },
+    "high": {
+      "min_utilization": 0.75,
+      "label": "High Demand",
+      "description": "Over 75% capacity in use. Peak congestion, advance booking strongly advised."
+    }
+  },
+  "dataset_disclaimer": "Trained on 64,800 historical EV charging records generated to reflect realistic urban diurnal traffic patterns and calendar seasonality for research evaluation."
+}
